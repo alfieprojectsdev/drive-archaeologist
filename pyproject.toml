@@ -1,0 +1,76 @@
+[project]
+name = "drive-archaeologist"
+version = "0.1.0"
+description = "Excavate decades of data from old hard drives"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    {name = "Alfie Pelicano", email = "alfieprojects.dev@gmail.com"}
+]
+keywords = ["gnss", "filesystem", "archive", "data-recovery"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+# Runtime dependencies
+dependencies = [
+    "click>=8.1.0",           # CLI framework
+    "rich>=13.0.0",           # Beautiful terminal output
+    "pandas>=2.0.0",          # Data analysis
+    "pillow>=10.0.0",         # Image metadata extraction
+    "pypdf>=3.0.0",           # PDF text extraction
+    "python-magic>=0.4.27",   # File type detection
+    "tqdm>=4.66.0",           # Progress bars
+]
+
+[project.optional-dependencies]
+# Development dependencies (testing, linting, etc.)
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",            # Fast linter (also Rust-based!)
+    "mypy>=1.5.0",            # Type checking
+    "ipython>=8.12.0",        # Better REPL
+]
+
+# Optional features users can install
+ocr = [
+    "pytesseract>=0.3.10",    # OCR for scanned PDFs
+    "opencv-python>=4.8.0",   # Image preprocessing
+]
+
+[project.scripts]
+# Creates `drive-archaeologist` command in PATH
+drive-archaeologist = "drive_archaeologist.cli:main"
+# Short alias
+drive-arch = "drive_archaeologist.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/alfieprojectsdev/drive-archaeologist"
+Documentation = "https://github.com/alfieprojectsdev/drive-archaeologist#readme"
+Repository = "https://github.com/alfieprojectsdev/drive-archaeologist"
+Issues = "https://github.com/alfieprojectsdev/drive-archaeologist/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]  # pycodestyle, pyflakes, isort
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
