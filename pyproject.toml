@@ -15,15 +15,11 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
 ]
 
-# Runtime dependencies
+# Runtime dependencies (Phase 0: Core scanner)
 dependencies = [
     "click>=8.1.0",           # CLI framework
-    "rich>=13.0.0",           # Beautiful terminal output
-    "pandas>=2.0.0",          # Data analysis
-    "pillow>=10.0.0",         # Image metadata extraction
-    "pypdf>=3.0.0",           # PDF text extraction
-    "python-magic>=0.4.27",   # File type detection
-    "tqdm>=4.66.0",           # Progress bars
+    "rich>=13.0.0",           # Beautiful terminal output (cross-platform)
+    "pathvalidate>=3.0.0",    # Filename sanitization (Windows reserved names)
 ]
 
 [project.optional-dependencies]
@@ -31,15 +27,49 @@ dependencies = [
 dev = [
     "pytest>=7.4.0",
     "pytest-cov>=4.1.0",
-    "ruff>=0.1.0",            # Fast linter (also Rust-based!)
+    "ruff>=0.1.0",            # Fast linter (Rust-based)
     "mypy>=1.5.0",            # Type checking
     "ipython>=8.12.0",        # Better REPL
 ]
 
-# Optional features users can install
+# Phase 1: Classification and profiles
+classification = [
+    "filetype>=1.2.0",        # Pure Python MIME detection
+    "pillow>=10.0.0",         # Image metadata (EXIF)
+]
+
+# Phase 2: Archive support
+archive = [
+    "py7zr>=0.20.0",          # Pure Python 7z support
+    "rarfile>=4.0",           # RAR support (requires unrar binary)
+]
+
+# Phase 2: Structure analysis
+analysis = [
+    "pandas>=2.0.0",          # Data analysis and recommendations
+]
+
+# Phase 3: OCR support (English + Filipino/Tagalog)
 ocr = [
-    "pytesseract>=0.3.10",    # OCR for scanned PDFs
+    "pytesseract>=0.3.10",    # OCR for scanned PDFs/images
     "opencv-python>=4.8.0",   # Image preprocessing
+    "pypdf>=3.0.0",           # PDF text extraction (native PDFs)
+]
+
+# Phase 4: USB monitoring
+usb = [
+    "watchdog>=3.0.0",        # File system monitoring (USB detection)
+]
+
+# Phase 4: HTML reports
+reports = [
+    "plotly>=5.0.0",          # Interactive charts
+    "jinja2>=3.0.0",          # HTML templates
+]
+
+# Phase 5: Full-text search
+search = [
+    "whoosh>=2.7.4",          # Pure Python full-text search engine
 ]
 
 [project.scripts]
