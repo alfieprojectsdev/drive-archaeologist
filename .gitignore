@@ -33,6 +33,9 @@ env/
 *.swo
 *~
 
+# Claude Code logs
+claude_*.log
+
 # Drive Archaeologist outputs
 scan_*.jsonl
 scan_*.log
